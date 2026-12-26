@@ -12,7 +12,7 @@ model:
 
 generation:
   temperature: 0.7
-  max_tokens: 40960
+  max_tokens: 81920
   top_p: 0.95
   top_k: 40
   min_p: 0.01
@@ -23,12 +23,12 @@ generation:
   logit_bias: {}
 
 reasoning:
-  enabled: false
-  effort: none
+  enabled: true
+  effort: high
 
 function_calling:
   enabled: true
-  parallel_tool_calls: false
+  parallel_tool_calls: true
 
 ollama:
   think: true
