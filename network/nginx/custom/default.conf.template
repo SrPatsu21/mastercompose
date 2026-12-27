@@ -189,6 +189,62 @@ server {
     }
 
     # =========================================
+    # IRPF Local
+    # =========================================
+    #
+    # Caderno Fiscal serves root paths only and rejects any Host header other
+    # than 127.0.0.1. The /irpf prefix is removed upstream and put back into
+    # the HTML and scripts.
+
+    # Status probe for the portal. It must not send WWW-Authenticate, or the
+    # browser asks for a password on the home page.
+    location = /status/irpf {
+        proxy_pass http://${IRPF_IP}:${IRPF_PORT}/api/health;
+
+        proxy_set_header Host 127.0.0.1;
+        proxy_set_header Accept-Encoding "";
+
+        access_log off;
+    }
+
+    location = /irpf {
+        auth_basic "IRPF Local";
+        auth_basic_user_file /etc/nginx/irpf_htpasswd;
+
+        return 301 /irpf/;
+    }
+
+    location /irpf/ {
+
+        auth_basic "IRPF Local";
+        auth_basic_user_file /etc/nginx/irpf_htpasswd;
+
+        client_max_body_size 12m;
+
+        proxy_pass http://${IRPF_IP}:${IRPF_PORT}/;
+
+        proxy_http_version 1.1;
+
+        proxy_set_header Host 127.0.0.1;
+        proxy_set_header X-Real-IP $remote_addr;
+
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header Accept-Encoding "";
+
+        proxy_connect_timeout 5s;
+        proxy_send_timeout 120s;
+        proxy_read_timeout 120s;
+
+        sub_filter_once off;
+        sub_filter_types text/javascript application/javascript;
+        sub_filter 'href="/' 'href="/irpf/';
+        sub_filter 'src="/' 'src="/irpf/';
+        sub_filter '"/api/' '"/irpf/api/';
+    }
+
+    # =========================================
     # Main page
     # =========================================
 

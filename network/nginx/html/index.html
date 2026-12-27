@@ -151,6 +151,12 @@
             <div class="service-url">10.147.18.1:8443/</div>
         </a>
 
+        <a class="service" href="/irpf/" data-status-url="/status/irpf">
+            <span class="status-dot" aria-hidden="true">__</span>
+            <div class="service-name">IRPF Local</div>
+            <div class="service-url">host/irpf/</div>
+        </a>
+
     </section>
 
     <div class="footer">
@@ -161,7 +167,7 @@
 <script>
     async function testService(card) {
         const dot = card.querySelector('.status-dot');
-        const url = card.getAttribute('href');
+        const url = card.getAttribute('data-status-url') || card.getAttribute('href');
 
         dot.classList.remove('status-up', 'status-down');
         dot.classList.add('status-loading');

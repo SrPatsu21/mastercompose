@@ -12,8 +12,12 @@ services:
       - ${NGINX_DATA}:/data
       - ${NGINX_LETSENCRYPT}:/etc/letsencrypt
       - ${NGINX_CUSTOM}:/etc/nginx/templates
+      - ${NGINX_CUSTOM}/40-irpf-htpasswd.sh:/docker-entrypoint.d/40-irpf-htpasswd.sh:ro
       - ${NGINX_HTML}:/usr/share/nginx/html
       - ${NGINX_SSL}:/etc/nginx/ssl
+
+    secrets:
+      - irpf_htpasswd
 
     ports:
       - "80:80"
@@ -80,3 +84,9 @@ networks:
     ipam:
       config:
         - subnet: 172.20.0.0/16
+
+
+secrets:
+
+  irpf_htpasswd:
+    file: ./secrets/irpf_htpasswd

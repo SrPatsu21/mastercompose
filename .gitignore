@@ -39,7 +39,8 @@ network/zerotier/data/
 # =============================================
 
 portainer/data/
-apps/*/data/
+apps/*/data/*
+!apps/irpf-local/data/.gitkeep
 apps/*/db/
 apps/*/config/
 apps/*/cache/

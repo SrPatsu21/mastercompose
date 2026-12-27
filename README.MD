@@ -365,3 +365,24 @@ The expected response is JSON containing search results.
 Configure the LiteLLM provider using the following Base URL: `https://<zerotier ip>:8444/v1`
 
 The api key is on: `secrets/ai_gateway_key.txt`
+
+### IRPF Local
+
+The container stays on the internal network. Nginx publishes it only at `https://<host>/irpf/`, on the local network and over ZeroTier, and asks for Basic Auth before proxying.
+
+Create the password file. The user name is `irpf`. `openssl` prompts for the password twice:
+
+```shell
+umask 077
+printf 'irpf:%s\n' "$(openssl passwd -apr1)" > secrets/irpf_htpasswd
+chmod 600 secrets/irpf_htpasswd
+```
+
+To replace the password later, run the same command again. Then start the service and reload Nginx so it mounts the secret:
+
+```shell
+docker compose -f apps/docker-compose.irpf.yml up -d --build
+docker compose up -d --force-recreate --no-deps nginx
+```
+
+Open `https://<host>/irpf/`. Port `8765` is not published on the host.

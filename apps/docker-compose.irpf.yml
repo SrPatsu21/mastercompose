@@ -1,0 +1,28 @@
+services:
+
+  # =============================================
+  # IRPF Local
+  # =============================================
+
+  irpf-local:
+    build: ./irpf-local
+    container_name: mastercompose-irpf-local
+    restart: unless-stopped
+
+    volumes:
+      - ./irpf-local/data:/data
+
+    networks:
+      internal:
+        ipv4_address: ${IRPF_IP}
+
+
+# =============================================
+# Networks
+# =============================================
+
+networks:
+
+  internal:
+    external: true
+    name: mastercompose_internal
